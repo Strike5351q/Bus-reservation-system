@@ -1,27 +1,25 @@
-import os
 import sys
-from pathlib import Path
-from dotenv import load_dotenv
 import mysql.connector
-
-load_dotenv(Path(__file__).resolve().parent / ".env")
 
 
 def create_connection():
-    """Create and return a MySQL database connection."""
+    """Ask for MySQL credentials and return a database connection."""
+    print("=== Database Login ===")
+    host = input("Host (default: localhost): ").strip() or "localhost"
+    user = input("Username (default: root): ").strip() or "root"
+    password = input("Password (leave blank if none): ")
+    database = input("Database (default: bus_reservation): ").strip() or "bus_reservation"
+
     try:
         return mysql.connector.connect(
-            host=os.environ.get("DB_HOST", "localhost"),
-            user=os.environ.get("DB_USER", "root"),
-            password=os.environ.get("DB_PASSWORD", ""),
-            database=os.environ.get("DB_NAME", "bus_reservation"),
+            host=host,
+            user=user,
+            password=password,
+            database=database,
         )
     except mysql.connector.Error as err:
         print(f"Database connection failed: {err}")
-        print(
-            "Make sure MySQL is running, bus_reservation.sql has been executed, "
-            "and DB_HOST / DB_USER / DB_PASSWORD / DB_NAME are configured."
-        )
+        print("Make sure MySQL is running and bus_reservation.sql has been executed.")
         sys.exit(1)
 
 

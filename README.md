@@ -1,5 +1,6 @@
 How to Run This Project:
-1. Import database.sql into your local MySQL server.
-2. Rename .env.example to .env and enter your MySQL password.
-3. Run: pip install -r requirements.txt
-4. Run: python main.py
+1. Run bus_reservation.sql  and other sql files as source C:/path/to/your/file.sql
+   in your local MySQL server to create the database and sample data.
+2. Run: python "bus-reservation-main\main.py" in powershell 
+3. Enter your MySQL credentials when prompted.
+4. The Project will run as intended ヾ(≧▽≦*)o
